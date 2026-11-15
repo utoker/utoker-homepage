@@ -9,11 +9,20 @@ const BioGroup = () => {
       </Heading>
       <BioSection>
         <BioYear>2026</BioYear>
+        Joined{' '}
+        <Link href="https://www.bond-pro.com" isExternal>
+          Bond-Pro
+        </Link>{' '}
+        as a full-time Software Engineer, working on software that automates
+        the surety bond life cycle for insurance professionals.
+      </BioSection>
+      <BioSection>
+        <BioYear>2026</BioYear>
         Technical Specialist (Contract) at{' '}
         <Link href="https://www.advanco.com" isExternal>
           Advanco SA.
         </Link>{' '}
-        Provide ongoing Level 2 support and implementation for GxP-regulated
+        Provided Level 2 support and implementation for GxP-regulated
         MES/LES deployments, including installations, version upgrades, IQ/OQ
         qualification protocols, and site acceptance testing (SAT), for
         enterprise pharmaceutical clients.
