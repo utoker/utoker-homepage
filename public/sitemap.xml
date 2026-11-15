@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.utoker.com/projects/airmon</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.utoker.com/projects/coldtrace</loc>
     <priority>0.7</priority>
   </url>

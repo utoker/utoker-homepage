@@ -19,7 +19,7 @@ import { IoLogoLinkedin, IoMail, IoLogoGithub } from 'react-icons/io5'
 import Image from 'next/image'
 import { ProjectGridItem } from '../components/grid-item'
 import thumbLinkShortener from '../public/images/projects/link-shortener_eyecatch.png'
-import thumbColdTrace from '../public/images/projects/coldtrace_eyecatch.png'
+import thumbAirmon from '../public/images/projects/airmon_eyecatch.png'
 import BioGroup from '../components/bioGroup'
 import TokerImage from '../public/images/Toker.jpg'
 
@@ -66,9 +66,10 @@ const Home = () => (
           Python and hold an M.S. in Software Engineering (Python-focused
           coursework). Previously, as the sole contract engineer at an
           early-stage pharma SaaS startup, I built its multi-tenant platform
-          0-to-1 as an investor-demo MVP. My
-          projects include real-time streaming at 4,500+ messages/sec and
-          Python/FastAPI services. I also bring 2+ years of enterprise deployment
+          0-to-1 as an investor-demo MVP. On my own time I run airmon, a
+          self-hosted air quality monitor on a Raspberry Pi that drives a DIY
+          air purifier from live sensor data. I also bring 2+ years of
+          enterprise deployment
           experience in GxP-regulated pharma, including onsite go-live work at a
           Fortune 500 company. AWS and Azure certified.
         </Paragraph>
@@ -92,18 +93,18 @@ const Home = () => (
 
       <Section delay={0.2}>
         <Heading as="h3" fontSize={20} mb={4} id="projects">
-          Latest Projects
+          Featured Projects
         </Heading>
         <SimpleGrid columns={[1, 2, 2]} gap={6}>
           <ProjectGridItem
-            id="coldtrace"
-            title="ColdTrace - Real-time IoT Monitoring Platform"
-            thumbnail={thumbColdTrace}
+            id="airmon"
+            title="airmon - Self-hosted Air Quality Monitor"
+            thumbnail={thumbAirmon}
           >
-            A real-time IoT monitoring platform built with Next.js, GraphQL
-            subscriptions, Node.js, Redis, Zustand, and Recharts. Delivers 4,500+
-            messages/sec to concurrent clients with sub-350ms p95 latency for
-            live temperature tracking and anomaly detection.
+            A Raspberry Pi samples particulates, CO2, temperature, and humidity
+            every 5 seconds through hand-rolled sensor drivers. Readings survive
+            network outages, roll up into tiered history, and drive a DIY air
+            purifier&apos;s fans in a closed loop. Live at airmon.utoker.com.
           </ProjectGridItem>
           <ProjectGridItem
             id="link-shortener"
