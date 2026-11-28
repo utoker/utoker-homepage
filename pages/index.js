@@ -11,7 +11,7 @@ import {
   Divider,
   useColorModeValue
 } from '@chakra-ui/react'
-import { ChevronRightIcon } from '@chakra-ui/icons'
+import { ChevronRightIcon, DownloadIcon } from '@chakra-ui/icons'
 import Paragraph from '../components/paragraph'
 import Layout from '../components/layouts/article'
 import Section from '../components/section'
@@ -61,12 +61,11 @@ const Home = () => (
           About
         </Heading>
         <Paragraph>
-          Tampa-based software engineer at Bond-Pro, building surety bond
-          software for insurance professionals. I work across TypeScript and
-          Python and hold an M.S. in Software Engineering (Python-focused
-          coursework). Previously, as the sole contract engineer at an
-          early-stage pharma SaaS startup, I built its multi-tenant platform
-          0-to-1 as an investor-demo MVP. On my own time I run airmon, a
+          Tampa-based software engineer working across TypeScript and Python,
+          with an M.S. in Software Engineering (Python-focused coursework). As
+          the sole contract engineer at an early-stage pharma SaaS startup, I
+          built its multi-tenant platform 0-to-1 as an investor-demo MVP. On
+          my own time I run airmon, a
           self-hosted air quality monitor on a Raspberry Pi that drives a DIY
           air purifier from live sensor data. I also bring 2+ years of
           enterprise deployment
@@ -88,6 +87,15 @@ const Home = () => (
           >
             View My Work
           </Button>
+          <Link href="/resume.pdf" isExternal>
+            <Button
+              leftIcon={<DownloadIcon />}
+              variant="outline"
+              colorScheme="teal"
+            >
+              Resume
+            </Button>
+          </Link>
         </HStack>
       </Section>
 
@@ -132,18 +140,19 @@ const Home = () => (
       <Section delay={0.3}>
         <Divider my={4} />
         <Heading as="h3" variant="section-title">
-          Get in Touch
+          Let&apos;s Work Together
         </Heading>
         <Text
           mb={6}
           color={useColorModeValue('gray.600', 'gray.400')}
         >
-          Have a question or want to connect? Feel free to reach out.
+          Interested in working together or have a question? Feel free to reach
+          out.
         </Text>
         <HStack spacing={4} justify="center" flexWrap="wrap">
           <Link href="mailto:utoker@gmail.com" isExternal>
             <Button leftIcon={<IoMail />} colorScheme="teal">
-              Email Me
+              Get in Touch
             </Button>
           </Link>
           <Link
