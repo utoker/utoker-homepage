@@ -1,40 +1,57 @@
-import { Container, Badge, Link, List, ListItem } from '@chakra-ui/react'
+import {
+  Container,
+  Badge,
+  Link,
+  List,
+  ListItem,
+  UnorderedList
+} from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { Title, ProjectImage, Meta } from '../../components/project'
 import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
-const FoodOrderApp = () => (
-  <Layout title="Reqq Link Shortener" description="Edge-first URL shortener with 2ms p95 redirects, custom slugs, and Supabase Row-Level Security.">
+const ReqqApp = () => (
+  <Layout
+    title="Reqq Link Shortener"
+    description="URL shortener with accounts, custom slugs, QR codes, click stats, Google Safe Browsing checks, and per-IP rate limiting."
+  >
     <Container maxW="container.lg">
       <Title>
         Reqq Link Shortener <Badge>2025</Badge>
       </Title>
       <P>
-        <b>Edge-first URL shortener</b> rebuilt in 2025 to be lightning-fast and
-        privacy-friendly.
+        A URL shortener I rebuilt from scratch in 2025, moving it from Prisma
+        and PlanetScale to the Next.js App Router, Server Actions, and Supabase
+        Postgres.
       </P>
-      <br />
-      <P>
-        <ul>
-          <li>
-            <b>2 ms p95 redirects</b> thanks to Vercel Edge Middleware & KV
-            caching.
-            <li>
-              <b>Custom slugs</b> for logged-in users, anonymous links supported
-              out of the box.
-            </li>
-          </li>{' '}
-          <li>
-            All writes protected by <b>Supabase Row-Level Security</b> +{' '}
-            <b>Zod</b> validation.
-          </li>
-          <li> Modular backend actions keep the client bundle under 30 kB.</li>
-          <li>
-            Serving <b>500 + active links</b> in production.
-          </li>
-        </ul>
-      </P>
+      <UnorderedList ml={6} my={4} spacing={2}>
+        <ListItem>
+          <b>Custom slugs</b> or generated ones, with no sign-up needed to
+          shorten a link.
+        </ListItem>
+        <ListItem>
+          <b>Accounts</b> to manage, edit, and delete your links. Supabase
+          Row-Level Security limits each account to its own links.
+        </ListItem>
+        <ListItem>
+          <b>Click stats</b> for each link by day, week, or month, broken down
+          by referrer, country, and device. The IP address and user agent are
+          never stored.
+        </ListItem>
+        <ListItem>
+          <b>A QR code for every link</b>, downloadable as PNG or SVG.
+        </ListItem>
+        <ListItem>
+          <b>Malicious-link checks</b>: Google Safe Browsing checks new and
+          edited links and re-checks every link weekly. A flagged link shows a
+          warning page instead of redirecting.
+        </ListItem>
+        <ListItem>
+          <b>Rate limiting</b> per IP with Upstash Redis on redirects, link
+          creation, edits, deletes, and sign-in.
+        </ListItem>
+      </UnorderedList>
       <List ml={4} my={4}>
         <ListItem>
           <Meta>Website</Meta>
@@ -53,8 +70,8 @@ const FoodOrderApp = () => (
         <ListItem>
           <Meta>Built with</Meta>
           <span>
-            React 19 · Next.js 15 (App Router) · Supabase · TypeScript · Zod ·
-            Vercel Edge Middleware
+            React 19 · Next.js 16 (App Router) · Supabase · TypeScript · Zod ·
+            Upstash Redis · Google Safe Browsing
           </span>
         </ListItem>
       </List>
@@ -63,4 +80,4 @@ const FoodOrderApp = () => (
   </Layout>
 )
 
-export default FoodOrderApp
+export default ReqqApp

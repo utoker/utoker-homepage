@@ -77,9 +77,10 @@ const AirmonApp = () => (
           returns, so nothing is lost and nothing is inserted twice.
         </ListItem>
         <ListItem>
-          Tiered downsampling (5-second, per-minute, per-hour) keeps full
-          resolution for recent data while the database settles near 100 MB
-          for good. Before pruning, a daily job recomputes sampled
+          Tiered downsampling keeps raw 5-second readings for 14 days,
+          per-minute aggregates for 90 days, and per-hour aggregates
+          indefinitely, so recent data stays at full resolution and the
+          database stays small. Before pruning, a daily job recomputes sampled
           aggregates from raw rows and refuses to delete anything if they
           disagree.
         </ListItem>

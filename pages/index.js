@@ -119,9 +119,11 @@ const Home = () => (
             title="Reqq Link Shortener"
             thumbnail={thumbLinkShortener}
           >
-            A high-performance URL shortener built with Next.js Edge Runtime and
-            Redis. Achieves sub-40ms redirect latency and eliminates race
-            conditions with an atomic Postgres click-tracking system.
+            A URL shortener with custom slugs and a QR code for every link. An
+            account lets you manage your links and see clicks by day, referrer,
+            country, and device. Google Safe Browsing checks each link when it
+            is created and again every week, and per-IP rate limits cover
+            redirects, link creation, and sign-in. Live at reqq.cc.
           </ProjectGridItem>
         </SimpleGrid>
         <Box align="center" my={4}>

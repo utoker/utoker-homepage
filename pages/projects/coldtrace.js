@@ -11,10 +11,12 @@ const ColdTraceApp = () => (
         Cold Trace <Badge>2025</Badge>
       </Title>
       <P>
-        IoT monitoring dashboard for vaccine cold chains. Delivers 4,500+
-        messages/sec to concurrent clients with sub-350ms p95 latency over
-        WebSockets and Redis PubSub, with Recharts visualizing 100K+ data
-        points and a Node.js simulation engine generating synthetic sensor data.
+        IoT monitoring dashboard for vaccine cold chains. It delivers 4,500+
+        messages/sec to 30 concurrent clients with sub-350ms p95 write latency,
+        using GraphQL subscriptions over WebSockets and Redis PubSub. Recharts
+        dashboards built on 100K+ stored readings, aggregated in Postgres,
+        surface temperature anomalies and compliance violations, and a Node.js
+        simulation engine generates the synthetic sensor data.
       </P>
       <P> </P>
       <List ml={4} my={4}>
