@@ -110,9 +110,10 @@ const Home = () => (
             thumbnail={thumbAirmon}
           >
             A Raspberry Pi samples particulates, CO2, temperature, and humidity
-            every 5 seconds through hand-rolled sensor drivers. Readings survive
-            network outages, roll up into tiered history, and drive a DIY air
-            purifier&apos;s fans in a closed loop. Live at airmon.utoker.com.
+            every 5 seconds through sensor drivers that use pyserial and smbus2
+            alone, without Blinka. Readings survive server restarts, roll up
+            into tiered history, and drive a DIY air purifier&apos;s fans in a
+            closed loop. Live at airmon.utoker.com.
           </ProjectGridItem>
           <ProjectGridItem
             id="link-shortener"

@@ -21,7 +21,7 @@ const ReqqApp = () => (
         Reqq Link Shortener <Badge>2025</Badge>
       </Title>
       <P>
-        A URL shortener I rebuilt from scratch in 2025, moving it from Prisma
+        A URL shortener I rebuilt in 2025, moving it from Prisma
         and PlanetScale to the Next.js App Router, Server Actions, and Supabase
         Postgres.
       </P>

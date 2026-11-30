@@ -5,17 +5,16 @@ import P from '../../components/paragraph'
 import Layout from '../../components/layouts/article'
 
 const LaunchKitApp = () => (
-  <Layout title="LaunchKit" description="SaaS boilerplate with per-user data isolation, a full Stripe subscription lifecycle, and streaming AI chat powered by Claude.">
+  <Layout title="LaunchKit" description="SaaS boilerplate with per-user data isolation, Stripe Checkout and Customer Portal with 3 webhook event types, and streaming AI chat powered by Claude.">
     <Container maxW="container.lg">
       <Title>
         LaunchKit <Badge>2026</Badge>
       </Title>
       <P>
-        A SaaS boilerplate built 0-to-1. Features zero-trust
-        per-user data isolation enforced at the database layer with PostgreSQL
-        Row-Level Security, a full Stripe subscription lifecycle (Checkout,
-        Customer Portal, webhooks), and real-time AI chat streamed from Claude
-        via the Vercel AI SDK.
+        A SaaS boilerplate built 0-to-1. Features per-user data isolation
+        enforced at the database layer with PostgreSQL Row-Level Security,
+        Stripe Checkout and Customer Portal with 3 webhook event types, and
+        real-time AI chat streamed from Claude via the Vercel AI SDK.
       </P>
       <P> </P>
       <List ml={4} my={4}>

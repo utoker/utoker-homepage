@@ -15,7 +15,7 @@ import Layout from '../../components/layouts/article'
 const AirmonApp = () => (
   <Layout
     title="airmon"
-    description="Self-hosted air quality monitor on a Raspberry Pi with hand-rolled sensor drivers, outage-proof ingestion, tiered downsampling, and closed-loop control of a DIY air purifier."
+    description="Self-hosted air quality monitor on a Raspberry Pi with sensor drivers on pyserial and smbus2 alone (no Blinka), ingestion that survives server restarts, tiered downsampling, and closed-loop control of a DIY air purifier."
   >
     <Container maxW="container.lg">
       <Title>
@@ -31,8 +31,8 @@ const AirmonApp = () => (
       <P style={{ marginTop: '1em' }}>
         I built it to know what I&apos;m breathing, and to practice building a
         system that keeps working when nobody is watching it: unattended for
-        months, tolerant of network and power outages, and close to free to
-        run.
+        months, able to pick up where it left off after a restart, and close
+        to free to run.
       </P>
       <List ml={4} my={4}>
         <ListItem>
@@ -67,22 +67,23 @@ const AirmonApp = () => (
       </Heading>
       <UnorderedList ml={6} mb={8} spacing={2}>
         <ListItem>
-          Hand-rolled Python drivers for all three sensors over UART and I2C,
-          including the SPS30&apos;s byte-stuffed, checksummed SHDLC protocol,
-          so OS upgrades can&apos;t break a dependency tree.
+          Python drivers for all three sensors over UART and I2C, including
+          the SPS30&apos;s byte-stuffed, checksummed SHDLC protocol. They use
+          pyserial and smbus2 alone, without Blinka, whose dependency tree
+          tends to break on OS upgrades.
         </ListItem>
         <ListItem>
-          Outage-proof ingestion: every reading lands in a local SQLite queue
-          first and replays with a UUID idempotency key when the network
-          returns, so nothing is lost and nothing is inserted twice.
+          Restart-safe ingestion: every reading lands in a local SQLite queue
+          first and replays with a UUID idempotency key once the server is
+          back, so a server restart loses no readings and inserts none twice.
         </ListItem>
         <ListItem>
           Tiered downsampling keeps raw 5-second readings for 14 days,
           per-minute aggregates for 90 days, and per-hour aggregates
           indefinitely, so recent data stays at full resolution and the
-          database stays small. Before pruning, a daily job recomputes sampled
-          aggregates from raw rows and refuses to delete anything if they
-          disagree.
+          database stays small. Before each prune, a check confirms that every
+          bucket about to lose rows is fully counted in the tier above, and
+          refuses to prune otherwise.
         </ListItem>
         <ListItem>
           Closed-loop purifier control: an ESP32 polls the API for a fan duty
