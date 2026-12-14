@@ -7,7 +7,7 @@ const Projects = () => {
   return (
     <Layout
       title="Projects"
-      description="Projects by Umut Toker: airmon, Reqq, Cold Trace, LaunchKit, and earlier learning projects."
+      description="Projects by Umut Toker: airmon, Reqq, Cold Trace, and earlier learning projects."
     >
       <Container maxW="container.lg">
         <Heading as="h3" fontSize={20} mb={4}>
