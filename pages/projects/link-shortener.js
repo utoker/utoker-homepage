@@ -14,6 +14,7 @@ import Layout from '../../components/layouts/article'
 const ReqqApp = () => (
   <Layout
     title="Reqq Link Shortener"
+    image="/images/projects/link-shortener_eyecatch.png"
     description="URL shortener with accounts, custom slugs, QR codes, click stats, Google Safe Browsing checks, and per-IP rate limiting."
   >
     <Container maxW="container.lg">

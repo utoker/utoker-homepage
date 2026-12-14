@@ -39,14 +39,16 @@ const Main = ({ children, router }) => {
         <link rel="apple-touch-icon" href="apple-touch-icon.png" />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <meta property="og:site_name" content="Umut Toker" />
-        <meta property="og:title" content="Umut Toker - Full-Stack Software Engineer" />
+        <meta key="og:title" property="og:title" content="Umut Toker - Full-Stack Software Engineer" />
         <meta property="og:type" content="website" />
         <meta
+          key="og:description"
           property="og:description"
           content="Software engineer working across TypeScript and Python, with an M.S. in Software Engineering. View projects and experience."
         />
         <meta property="og:url" content={`https://www.utoker.com${router.asPath}`} />
         <meta
+          key="og:image"
           property="og:image"
           content="https://www.utoker.com/images/Toker.jpg"
         />

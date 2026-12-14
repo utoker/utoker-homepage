@@ -15,6 +15,7 @@ import Layout from '../../components/layouts/article'
 const AirmonApp = () => (
   <Layout
     title="airmon"
+    image="/images/projects/airmon_eyecatch.png"
     description="Self-hosted air quality monitor on a Raspberry Pi with sensor drivers on pyserial and smbus2 alone (no Blinka), ingestion that survives server restarts, tiered downsampling, and closed-loop control of a DIY air purifier."
   >
     <Container maxW="container.lg">

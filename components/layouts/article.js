@@ -7,7 +7,11 @@ const variants = {
   exit: { opacity: 0, x: -0, y: 20 }
 }
 
-const Layout = ({ children, title, description }) => {
+const SITE = 'https://www.utoker.com'
+
+// `image` is a path under /public. Link previews (LinkedIn, Slack) show it
+// in place of the site-wide portrait.
+const Layout = ({ children, title, description, image }) => {
   const t = `${title} - Umut Toker`
   return (
     <motion.article
@@ -22,16 +26,31 @@ const Layout = ({ children, title, description }) => {
         {title && (
           <Head>
             <title>{t}</title>
-            <meta property="og:title" content={t} />
+            <meta key="og:title" property="og:title" content={t} />
             {description && (
               <>
                 <meta name="description" content={description} />
-                <meta property="og:description" content={description} />
+                <meta
+                  key="og:description"
+                  property="og:description"
+                  content={description}
+                />
               </>
             )}
             <meta name="twitter:title" content={t} />
             {description && (
               <meta name="twitter:description" content={description} />
+            )}
+            {image && (
+              <>
+                <meta
+                  key="og:image"
+                  property="og:image"
+                  content={`${SITE}${image}`}
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:image" content={`${SITE}${image}`} />
+              </>
             )}
           </Head>
         )}
